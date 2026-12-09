@@ -19,6 +19,8 @@ Checkout Pemesanan
       <i data-lucide="shopping-bag" class="w-7 h-7 text-yellow-500"></i> Konfirmasi Pemesanan
     </h1>
 
+    @include('pengguna.partials.flash')
+
     <!-- Info Wisata -->
     <div class="rounded-2xl overflow-hidden mb-6 shadow-lg">
       @php
@@ -114,9 +116,6 @@ Checkout Pemesanan
       </div>
       <form action="{{ route('pengguna.pembayaran.proses') }}" method="post">
         @csrf
-        <input type="hidden" name="total_bayar" value="{{ $total_setelah_diskon }}">
-        <input type="hidden" name="voucher" value="{{ $voucher_terpilih }}">
-        <input type="hidden" name="metode" value="{{ $metode_pembayaran }}">
         <button type="submit" class="inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold uppercase tracking-wide text-sm px-7 py-3 rounded-full shadow transition">
           <i data-lucide="send" class="w-4 h-4"></i> Buat Pesanan
         </button>

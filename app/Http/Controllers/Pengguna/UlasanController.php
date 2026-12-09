@@ -66,6 +66,17 @@ class UlasanController extends Controller
             'komentar' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,gif',
             'video' => 'nullable|mimes:mp4,avi,mov,mpeg'
+        ], [
+            'rating.required'  => 'Rating wajib diisi',
+            'rating.integer'   => 'Rating harus berupa angka 1 sampai 5.',
+            'rating.min'       => 'Rating minimal 1.',
+            'rating.max'       => 'Rating maksimal 5.',
+            'komentar.string'  => 'Komentar harus berupa teks.',
+            'foto.uploaded'    => 'Foto gagal diunggah. Pastikan ukuran file tidak terlalu besar.',
+            'foto.image'       => 'Foto harus berupa gambar',
+            'foto.mimes'       => 'Foto harus berformat JPG, JPEG, PNG, atau GIF.',
+            'video.uploaded'   => 'Video gagal diunggah. Pastikan ukuran file tidak terlalu besar.',
+            'video.mimes'      => 'Video harus berformat MP4, AVI, MOV, atau MPEG.',
         ]);
 
         $fotoNama = null;

@@ -24,6 +24,8 @@ Pilih Tiket Wisata
             @endif
         </h1>
 
+        @include('pengguna.partials.flash')
+
         @if($message)
             <p class="text-red-500 text-center font-medium mb-4">{{ $message }}</p>
         @elseif($harga_dewasa > 0 || $harga_anak > 0)
@@ -52,16 +54,18 @@ Pilih Tiket Wisata
                            value="{{ old('tanggal_kunjungan', session('wisata') === $wisata ? session('tanggal_kunjungan') : '') }}"
                            class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:bg-white">
                     <p class="text-xs text-gray-500 mt-1">Bisa dipilih mulai hari ini sampai {{ \App\Models\Pemesanan::MAKS_HARI_KE_DEPAN }} hari ke depan.</p>
-                    @error('tanggal_kunjungan')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
+                    @include('pengguna.partials.field-error', ['field' => 'tanggal_kunjungan'])
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">Jumlah Tiket</label>
                     <div class="flex items-center space-x-3">
                         <button type="button" onclick="updateQty(-1)" class="bg-gray-800 hover:bg-gray-900 text-yellow-400 font-bold rounded-full w-10 h-10 text-xl leading-none">−</button>
-                        <input type="text" name="jumlah" id="jumlah" value="1" readonly class="text-center w-16 bg-gray-50 border border-gray-200 rounded-xl py-2 font-bold">
+                        <input type="text" name="jumlah" id="jumlah" value="{{ max(1, min(20, (int) old('jumlah', 1))) }}" readonly class="text-center w-16 bg-gray-50 border border-gray-200 rounded-xl py-2 font-bold">
                         <button type="button" onclick="updateQty(1)" class="bg-gray-800 hover:bg-gray-900 text-yellow-400 font-bold rounded-full w-10 h-10 text-xl leading-none">+</button>
                     </div>
+                    <p class="text-xs text-gray-500 mt-1">Minimal 1, maksimal 20 tiket per pemesanan.</p>
+                    @include('pengguna.partials.field-error', ['field' => 'jumlah'])
                 </div>
 
                 <div class="pt-4 text-center">
@@ -74,12 +78,13 @@ Pilih Tiket Wisata
     </div>
 
     <script>
+        const JUMLAH_MIN = 1;
+        const JUMLAH_MAX = 20;
+
         function updateQty(delta) {
             const input = document.getElementById('jumlah');
-            let val = parseInt(input.value);
-            if (val + delta >= 1) {
-                input.value = val + delta;
-            }
+            const val = parseInt(input.value, 10) || JUMLAH_MIN;
+            input.value = Math.min(JUMLAH_MAX, Math.max(JUMLAH_MIN, val + delta));
         }
     </script>
 </div>

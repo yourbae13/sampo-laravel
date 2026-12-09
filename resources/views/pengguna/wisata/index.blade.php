@@ -81,6 +81,10 @@ Rekomendasi Wisata
         </div>
     </form>
 
+    <div class="mt-6">
+        @include('pengguna.partials.flash')
+    </div>
+
     @foreach ($peringatan as $p)
         <div class="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-900 rounded text-sm">{{ $p }}</div>
     @endforeach

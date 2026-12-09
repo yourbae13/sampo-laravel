@@ -54,7 +54,13 @@ class PemesananController extends Controller
             'wisata' => 'required|string',
             'tanggal_kunjungan' => ['required', 'date', 'after_or_equal:' . $min->toDateString(), 'before_or_equal:' . $max->toDateString()],
         ], [
+            'jumlah.required'                   => 'Jumlah tiket wajib diisi.',
+            'jumlah.integer'                    => 'Jumlah tiket harus berupa angka.',
+            'jumlah.min'                        => 'Jumlah tiket minimal 1',
+            'jumlah.max'                        => 'Jumlah tiket maksimal 20',
+            'wisata.required'                   => 'Wisata belum dipilih.',
             'tanggal_kunjungan.required'        => 'Pilih tanggal kunjungan terlebih dahulu.',
+            'tanggal_kunjungan.date'            => 'Format tanggal kunjungan tidak valid.',
             'tanggal_kunjungan.after_or_equal'  => 'Tanggal kunjungan tidak boleh sebelum hari ini.',
             'tanggal_kunjungan.before_or_equal' => 'Tanggal kunjungan maksimal ' . Pemesanan::MAKS_HARI_KE_DEPAN . ' hari dari hari ini.',
         ]);

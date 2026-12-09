@@ -39,36 +39,38 @@ Ulasan Wisata
   <span class="text-yellow-600">{{ $wisata->Nama_Wisata }}</span>
 </h1>
 
-@if (session('success'))
-<div class="bg-green-50 border-l-4 border-green-500 text-green-800 p-3 mb-4 rounded-xl font-semibold">
-  {{ session('success') }}
-</div>
-@endif
-
-@if (session('error'))
-<div class="bg-red-50 border-l-4 border-red-500 text-red-800 p-3 mb-4 rounded-xl font-semibold">
-  {{ session('error') }}
-</div>
-@endif
+@include('pengguna.partials.flash')
 
 <form method="POST" enctype="multipart/form-data" class="space-y-5">
 @csrf
 
+<div>
 <div class="rating bg-gray-50 border border-gray-100 rounded-2xl py-3">
 @for ($i = 5; $i >= 1; $i--)
-  <input type="radio" name="rating" value="{{ $i }}" id="star{{ $i }}">
+  <input type="radio" name="rating" value="{{ $i }}" id="star{{ $i }}" @checked((string) old('rating') === (string) $i)>
   <label for="star{{ $i }}">★</label>
 @endfor
 </div>
+@include('pengguna.partials.field-error', ['field' => 'rating'])
+</div>
 
+<div>
 <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500">Foto (opsional)</label>
-<input type="file" name="foto" class="block w-full text-sm bg-gray-50 border border-gray-200 rounded-xl file:mr-3 file:py-2 file:px-4 file:border-0 file:bg-gray-800 file:text-yellow-400 file:font-semibold">
+<input type="file" name="foto" accept="image/jpeg,image/png,image/gif" class="block w-full text-sm bg-gray-50 border border-gray-200 rounded-xl file:mr-3 file:py-2 file:px-4 file:border-0 file:bg-gray-800 file:text-yellow-400 file:font-semibold">
+@include('pengguna.partials.field-error', ['field' => 'foto'])
+</div>
+<div>
 <label class="block text-xs font-semibold uppercase tracking-wide text-gray-500">Video (opsional)</label>
 <input type="file" name="video" class="block w-full text-sm bg-gray-50 border border-gray-200 rounded-xl file:mr-3 file:py-2 file:px-4 file:border-0 file:bg-gray-800 file:text-yellow-400 file:font-semibold">
+@include('pengguna.partials.field-error', ['field' => 'video'])
+</div>
 
+<div>
 <textarea name="komentar" rows="4"
 class="w-full p-4 bg-gray-50 border border-gray-200 rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:bg-white"
-placeholder="Tulis komentar Anda..."></textarea>
+placeholder="Tulis komentar Anda...">{{ old('komentar') }}</textarea>
+@include('pengguna.partials.field-error', ['field' => 'komentar'])
+</div>
 
 <button class="w-full inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold uppercase tracking-wide text-sm px-7 py-3 rounded-full shadow transition">
 Kirim Ulasan
